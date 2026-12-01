@@ -85,3 +85,15 @@ and tested with [pytest](https://docs.pytest.org/en/stable/) using
 - Pull requests that target `master` should come from the `develop` branch when using this template.
 - The `branch-protection.yml` workflow can be removed if pull requests targeting `master` should be allowed from any branch.
 - The `gh-pages.yml` workflow automatically deploys the `html` documentation to [GitHub Pages](https://docs.github.com/en/pages).
+
+## Restricted Sandboxes
+
+- If writing is restricted to the current directory/sandbox, make sure to set cache directories inside the sandbox!
+- Use `--cache-dir "./.uv_cache"` for uv, see the following examples.
+- Use `uv sync --all-groups --cache-dir "./.uv_cache"` to install all tools and dependency groups.
+- Use `uv add <pkg> --cache-dir "./.uv_cache"` to add and install a package.
+- Use `uv add --dev <pkg> --cache-dir "./.uv_cache"` to add and install a package needed only for development.
+- Use `uv add --group docs <pkg> --cache-dir "./.uv_cache"` to add and install a package needed only for documentation.
+- Optionally, create a `uv.toml` file which includes this line: `cache-dir = "./.uv_cache"`
+- Use `-p no:cacheprovider` for pytest, see the following example.
+- Use `uv run pytest -c pytest.ini --durations=10 --durations-min=1.0 -p no:cacheprovider tests/` to run all tests. The process should exit with code 0 if all tests pass.
