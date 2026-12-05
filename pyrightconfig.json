@@ -6,7 +6,8 @@
   "exclude": [
     "tests",
     "**/__pycache__",
-    "**/.venv"
+    "**/.venv",
+    "**/.uv_cache"
   ],
 
   "pythonVersion": "3.12",
