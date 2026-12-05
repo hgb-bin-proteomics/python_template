@@ -1,6 +1,7 @@
 [src]
 exclude = [
-    "tests"
+    "tests",
+    "**/.uv_cache/",
 ]
 
 [terminal]
